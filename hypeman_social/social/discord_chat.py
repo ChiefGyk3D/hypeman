@@ -596,7 +596,6 @@ class DiscordChat(ChatReceiver):
         if not cfg.token:
             return
         token = cfg.token.reveal()
-        url = GATEWAY_URL
         # A reloaded, different credential never resumes the previous one's session.
         resuming = (self._session_id is not None and self._seq is not None
                     and self._active.generation == cfg.generation)

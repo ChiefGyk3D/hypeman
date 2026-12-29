@@ -33,6 +33,7 @@ Security notes that shaped the code:
 import collections
 import json
 import logging
+import math
 import re
 import threading
 import time
@@ -251,7 +252,7 @@ def _lifetime(value: Any) -> Optional[int]:
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return int(value) if value == value and abs(value) != float('inf') else None
+        return int(value) if not math.isnan(value) and abs(value) != float('inf') else None
     if isinstance(value, str):
         try:
             return int(value.strip())
